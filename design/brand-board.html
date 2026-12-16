@@ -1,0 +1,141 @@
+<title>Tutor Brand Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: tabbed board; each direction shows one quiz screen, light beside dark. */
+:root{--bg:#f3f4f7;--fg:#141518;--muted:#62646b;--chip:#e6e8ee;--sel:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121315;--fg:#f1f2f4;--muted:#a3a5ab;--chip:#24262a;--sel:#34363b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121315;--fg:#f1f2f4;--muted:#a3a5ab;--chip:#24262a;--sel:#34363b;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:24px}
+h1{font-size:28px;margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:4px 0 0}
+.tabs{display:flex;gap:4px;background:var(--chip);padding:4px;border-radius:999px;width:fit-content;max-width:100%;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--fg);font:600 14px/1 inherit;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--sel);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tabs button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.spec{display:grid;gap:6px}
+.spec h2{margin:0;font-size:20px}
+.spec p{margin:0;color:var(--muted);max-width:65ch}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sw{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sw i{width:18px;height:18px;border-radius:6px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(127,127,127,.25)}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+
+/* ---- Frame tokens per direction and mode ---- */
+.f{--page:#f2f3f6;--card:#fff;--ctl:#eef0f4;--t1:#121316;--t2:#5f6168;--acc:#3b5bdb;--acct:#2f4ac0;--hl:#fff1a8;--good:#15803d;--bad:#b91c1c;--font:Lexend,system-ui,sans-serif;--r:24px;--shadow:none}
+.a.light{--page:#f2f3f7;--card:#ffffff;--ctl:#eef0f5;--t1:#13151b;--t2:#5d6170;--acc:#3b5bdb;--acct:#2f4ac0;--hl:#fff0a3;--hlt:#13151b;--good:#15803d;--bad:#b91c1c}
+.a.dark{--page:#15161a;--card:#202228;--ctl:#2c2f37;--t1:#f1f2f6;--t2:#a7abb8;--acc:#4c6ef5;--acct:#91a7ff;--hl:#3d3614;--hlt:#fff3bf;--good:#4ade80;--bad:#f87171}
+.b{--font:"Atkinson Hyperlegible",system-ui,sans-serif;--r:16px}
+.b.light{--page:#eef3f0;--card:#ffffff;--ctl:#e7eeea;--t1:#101914;--t2:#566259;--acc:#1a7f5a;--acct:#146b4b;--hl:#dff3e8;--hlt:#101914;--good:#1a7f5a;--bad:#b42318}
+.b.dark{--page:#18241e;--card:#22322a;--ctl:#2d3f36;--t1:#eef5f0;--t2:#a9bbb0;--acc:#22a06b;--acct:#7ee2b4;--hl:#2c4a3b;--hlt:#e6fff1;--good:#7ee2b4;--bad:#ff8a80}
+.c{--font:Nunito,system-ui,sans-serif;--r:28px;--shadow:0 6px 20px rgba(40,20,0,.08)}
+.c.light{--page:#fbf7f3;--card:#ffffff;--ctl:#f4ede6;--t1:#1e1712;--t2:#6c5f55;--acc:#c2410c;--acct:#a3360a;--hl:#ffe3d1;--hlt:#1e1712;--good:#15803d;--bad:#b91c1c}
+.c.dark{--page:#1a1613;--card:#26201c;--ctl:#342c26;--t1:#f7f1ec;--t2:#bcaea3;--acc:#ea580c;--acct:#fdba8c;--hl:#4a2e1c;--hlt:#ffe8d9;--good:#4ade80;--bad:#f87171;--shadow:none}
+
+.f{background:var(--page);color:var(--t1);font-family:var(--font);border-radius:28px;padding:20px;display:grid;gap:12px;min-width:0}
+.f .mode{font:600 11px/1 -apple-system,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--t2)}
+.f .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.f .cat{font-weight:600;font-size:15px}
+.f .count{color:var(--t2);font-size:13px;font-variant-numeric:tabular-nums}
+.f .card{background:var(--card);border-radius:var(--r);padding:20px;display:grid;gap:14px;box-shadow:var(--shadow);min-width:0}
+.f .q{font-size:22px;font-weight:600;line-height:1.3}
+.f .blank{display:inline-block;min-width:3.5em;border-radius:10px;background:var(--ctl);padding:0 8px;color:var(--bad);text-decoration:line-through}
+.f .verdict{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.f .verdict b{color:var(--bad)}
+.f .verdict span{color:var(--t2)}
+.f .verdict em{font-style:normal;color:var(--good);font-weight:700}
+.f .why{background:var(--hl);color:var(--hlt);border-radius:calc(var(--r) - 10px);padding:12px 14px;font-size:15px;line-height:1.5}
+.f .why strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.f .tbl{overflow-x:auto}
+.f table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.f th{text-align:left;font-weight:600;color:var(--t2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px}
+.f td{padding:6px 8px}
+.f tr:nth-child(even) td{background:var(--ctl)}
+.f td:last-child{font-weight:700;color:var(--acct)}
+.f .btn{background:var(--acc);color:#fff;border:0;border-radius:999px;height:50px;font:600 16px/1 var(--font);width:100%;cursor:pointer}
+.f .grades{display:flex;gap:8px;flex-wrap:wrap}
+.f .g{background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;display:flex;gap:6px;box-shadow:var(--shadow)}
+.f .g b{font-variant-numeric:tabular-nums}
+.f .g.lo b{color:var(--bad)} .f .g.hi b{color:var(--good)}
+[role="tabpanel"]{display:grid;gap:20px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Tutor brand: pick a direction</h1>
+    <p class="lede">The same screen in each direction: a wrong answer, then the explanation.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="a" id="tab-a">Focus (recommended)</button>
+    <button role="tab" aria-selected="false" data-t="b" id="tab-b">Chalkboard</button>
+    <button role="tab" aria-selected="false" data-t="c" id="tab-c">Marker</button>
+  </div>
+
+  <section role="tabpanel" id="p-a" data-d="a">
+    <div class="spec">
+      <h2>Focus</h2>
+      <p>Calm, clear, confident. Lexend, a font built for reading speed. One ink-blue accent. Yellow highlighter marks the "why".</p>
+      <div class="swatches"><span class="sw"><i style="background:#3b5bdb"></i>Ink blue</span><span class="sw"><i style="background:#fff0a3"></i>Highlighter</span><span class="sw"><i style="background:#f2f3f7"></i>Page</span><span class="sw"><i style="background:#15161a"></i>Night</span></div>
+    </div>
+    <div class="frames"></div>
+  </section>
+
+  <section role="tabpanel" id="p-b" data-d="b" hidden>
+    <div class="spec">
+      <h2>Chalkboard</h2>
+      <p>Steady, classic, legible. Atkinson Hyperlegible, a font designed for readers who struggle. Chalkboard green accent, tighter corners.</p>
+      <div class="swatches"><span class="sw"><i style="background:#1a7f5a"></i>Chalk green</span><span class="sw"><i style="background:#dff3e8"></i>Mint</span><span class="sw"><i style="background:#eef3f0"></i>Page</span><span class="sw"><i style="background:#18241e"></i>Board</span></div>
+    </div>
+    <div class="frames"></div>
+  </section>
+
+  <section role="tabpanel" id="p-c" data-d="c" hidden>
+    <div class="spec">
+      <h2>Marker</h2>
+      <p>Warm, friendly, upbeat. Nunito, rounded and soft. Burnt-orange accent, round corners, a gentle shadow.</p>
+      <div class="swatches"><span class="sw"><i style="background:#c2410c"></i>Burnt orange</span><span class="sw"><i style="background:#ffe3d1"></i>Peach</span><span class="sw"><i style="background:#fbf7f3"></i>Page</span><span class="sw"><i style="background:#1a1613"></i>Night</span></div>
+    </div>
+    <div class="frames"></div>
+  </section>
+</div>
+
+<template id="screen">
+  <div class="f">
+    <div class="mode"></div>
+    <div class="top"><span class="cat">Ser vs. estar</span><span class="count">4 of 12</span></div>
+    <div class="card">
+      <div class="q">Mi madre <span class="blank">está</span> profesora.</div>
+      <div class="verdict"><b>Not quite.</b><span>Answer:</span><em>es</em></div>
+      <div class="why"><strong>Why</strong>A job is part of who someone <em>is</em>, so it takes <b>ser</b>. <b>Estar</b> is for how or where someone is right now: tired, at home.</div>
+      <div class="tbl"><table>
+        <thead><tr><th>Who</th><th>Ser</th></tr></thead>
+        <tbody>
+          <tr><td>yo</td><td>soy</td></tr><tr><td>tú</td><td>eres</td></tr>
+          <tr><td>él / ella / usted</td><td>es</td></tr><tr><td>nosotros</td><td>somos</td></tr>
+          <tr><td>ellos / ustedes</td><td>son</td></tr>
+        </tbody>
+      </table></div>
+      <button class="btn" type="button">Next question</button>
+    </div>
+    <div class="grades"><span class="g lo">Ser vs. estar <b>58%</b></span><span class="g hi">Greetings <b>94%</b></span></div>
+  </div>
+</template>
+
+<script>
+const tpl=document.getElementById('screen');
+document.querySelectorAll('[role=tabpanel]').forEach(p=>{
+  const box=p.querySelector('.frames');
+  ['light','dark'].forEach(m=>{
+    const n=tpl.content.firstElementChild.cloneNode(true);
+    n.classList.add(p.dataset.d,m);
+    n.querySelector('.mode').textContent=m==='light'?'Light':'Dark';
+    box.appendChild(n);
+  });
+});
+document.querySelectorAll('[role=tab]').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.dataset.d!==t.dataset.t);
+}));
+</script>

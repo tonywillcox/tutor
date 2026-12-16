@@ -1,0 +1,7 @@
+.env*
+.vercel
+node_modules
+.worktrees/
+/*.png
+agent-logs/
+site/courses/
