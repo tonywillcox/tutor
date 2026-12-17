@@ -10,3 +10,5 @@ You need: a GitHub account, Node 22 or newer, and a **blank** study guide (not a
 6. **Open a pull request.** Checks run on it, and once the owner OKs it you get a preview link to try. The owner reviews before it goes live.
 
 Only commit your `content/courses/` file. `site/courses/` is built for you.
+
+By opening a pull request, you share your course under [CC BY 4.0](LICENSE-COURSES) and any code under [MIT](LICENSE).

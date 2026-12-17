@@ -17,3 +17,7 @@ npm run serve           # http://localhost:5173
 ```
 
 No framework and no build step for the app: `site/` is served as is.
+
+## License
+
+Courses in `content/courses/`: [CC BY 4.0](LICENSE-COURSES). Everything else: [MIT](LICENSE).
