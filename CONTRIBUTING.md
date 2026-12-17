@@ -7,6 +7,6 @@ You need: a GitHub account, Node 22 or newer, and a **blank** study guide (not a
 3. **Replace all the sample text** (the build stops you if any is left). The template shows all three kinds: typed, choice and number. Each needs an `id`, a `prompt`, an `answer` (a list) and a `why`, the thing to learn after a miss. For typed answers, list every spelling that should count: the app can't guess "CO2" means "carbon dioxide".
 4. **No names.** No student, teacher or school names, in the course or the commit.
 5. **Check it.** `npm ci`, then `npm test` (builds every course and fails if an answer doesn't grade right), then `npm run serve` and open http://localhost:5173 to try it.
-6. **Open a pull request.** Checks run on it, and once the owner OKs it you get a preview link to try. The owner reviews before it goes live.
+6. **Open a pull request.** Checks run on it, and once the owner OKs it you get a preview link to try. The owner reviews before it goes live. Opening one shares your course under [CC BY 4.0](LICENSE-COURSES) and any code under [MIT](LICENSE).
 
 Only commit your `content/courses/` file. `site/courses/` is built for you.

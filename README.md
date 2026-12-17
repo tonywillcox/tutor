@@ -6,7 +6,7 @@ Live at **https://tutor.willcoxlabs.com**
 
 ## Add a course for your kid's class
 
-Have a blank study guide or practice sheet? Turn it into a course and send a pull request: [CONTRIBUTING.md](CONTRIBUTING.md).
+Have a blank study guide or practice sheet? Turn it into a course and send a pull request: [CONTRIBUTING.md](CONTRIBUTING.md). Or fix something on the [to-do list](TODO.md).
 
 ## Run it
 
@@ -17,3 +17,7 @@ npm run serve           # http://localhost:5173
 ```
 
 No framework and no build step for the app: `site/` is served as is.
+
+## License
+
+Course content (questions, answers, explanations, tables), wherever it sits in `content/`: [CC BY 4.0](LICENSE-COURSES). Code: [MIT](LICENSE). Credit: "Tutor contributors, tutor.willcoxlabs.com".
