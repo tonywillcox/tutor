@@ -1,1 +1,12 @@
-* @tonywillcox
+# The owner approves the build, the tests and CI, deploy config, contributor rules and licenses.
+# Everything else (courses, app code) needs one approval from another collaborator.
+/.github/ @tonywillcox
+/content/build.mjs @tonywillcox
+/tests/ @tonywillcox
+/vercel.json @tonywillcox
+/.vercelignore @tonywillcox
+/package.json @tonywillcox
+/package-lock.json @tonywillcox
+/CLAUDE.md @tonywillcox
+/CONTRIBUTING.md @tonywillcox
+/LICENSE* @tonywillcox
