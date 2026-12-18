@@ -13,4 +13,4 @@ Only commit your `content/courses/` file. `site/courses/` is built for you.
 
 ## Becoming a collaborator
 
-Collaborators approve and merge pull requests. To become one, open an issue with your GitHub username. Changes to builds, checks, CLAUDE.md and the licenses also need the owner's approval.
+Collaborators approve and merge pull requests. To become one, open an issue asking to join; the owner sends a GitHub invite.
