@@ -6,11 +6,11 @@ You need: a GitHub account, Node 22 or newer, and a **blank** study guide (not a
 2. **Copy** `content/template.mjs` to `content/courses/<id>.mjs`, for example `science-7-cells.mjs`. Set `id` to the file name.
 3. **Replace all the sample text** (the build stops you if any is left). The template shows all three kinds: typed, choice and number. Each needs an `id`, a `prompt`, an `answer` (a list) and a `why`, the thing to learn after a miss. For typed answers, list every spelling that should count: the app can't guess "CO2" means "carbon dioxide".
 4. **No names.** No student, teacher or school names, in the course or the commit.
-5. **Check it.** `npm ci`, then `npm test` (builds every course and fails if an answer doesn't grade right), then `npm run serve` and open http://localhost:5173 to try it.
+5. **Check it.** `npm ci`, then `npm test` (builds every course and fails if an answer doesn't grade right), then `npm run serve` and open http://localhost:5173 to try it. With Claude Code, run `/tutor-review` and `/tutor-qa`.
 6. **Open a pull request.** Checks run on it and Vercel posts a preview link (from a fork, once the owner OKs the build). Once a collaborator approves it, it can merge and goes live. Opening one shares your course under [CC BY 4.0](LICENSE-COURSES) and any code under [MIT](LICENSE).
 
 Only commit your `content/courses/` file. `site/courses/` is built for you.
 
 ## Becoming a collaborator
 
-Collaborators approve and merge pull requests. To become one, open an issue asking to join; the owner sends a GitHub invite.
+Collaborators approve and merge pull requests. To become one, open an issue asking to join; the owner sends a GitHub invite. Before you approve one, run `/tutor-review` and `/tutor-qa` on it.

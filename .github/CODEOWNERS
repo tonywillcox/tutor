@@ -8,5 +8,6 @@
 /package.json @tonywillcox
 /package-lock.json @tonywillcox
 /CLAUDE.md @tonywillcox
+/.claude/ @tonywillcox
 /CONTRIBUTING.md @tonywillcox
 /LICENSE* @tonywillcox
