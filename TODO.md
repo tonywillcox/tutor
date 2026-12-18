@@ -15,6 +15,7 @@ To see these: zoom a phone browser to 200%, or run `node tests/e2e.mjs` (it chec
 - [ ] An ending like "-as" breaks after its hyphen.
 - [ ] Spanish 10 final, Grids page: columns don't line up from grid to grid on desktop.
 - [ ] Spanish 10 final, pronouns lesson: the heading splits mid-word.
+- [ ] Geometry 10, Pythagorean topic: "Pythagorean theorem" and "hypotenuse" split mid-word.
 
 ## Done
 
