@@ -7,7 +7,7 @@ description: Review a change to this repo: your own before you open a pull reque
 
 1. **Get the change.**
    - Yours: commit it, then `git diff origin/main...HEAD`.
-   - Someone else's: read the changed `.mjs` files on the pull request first (building runs them as code), then `gh pr checkout <number>` and `git diff main...HEAD`.
+   - Someone else's: read the changed `.mjs` files on the pull request first (building runs them as code), then `gh pr checkout <number>` and `git diff origin/main...HEAD`.
 
    Say its goal in one sentence.
 2. **Answers.** Work every changed question yourself. Is the answer right? Are all accepted spellings listed? Does the `why` teach the step that was missed? No names anywhere.
