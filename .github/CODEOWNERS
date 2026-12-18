@@ -1,1 +1,8 @@
-* @tonywillcox
+# The owner approves changes to how the site builds, deploys and is checked, and to the rules and licenses.
+# Everything else (courses, app code) needs one approval from any collaborator.
+/.github/ @tonywillcox
+/vercel.json @tonywillcox
+/package.json @tonywillcox
+/package-lock.json @tonywillcox
+/CLAUDE.md @tonywillcox
+/LICENSE* @tonywillcox
