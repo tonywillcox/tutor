@@ -4,7 +4,6 @@ Anyone: pick an item under Layout and open a pull request that ticks it.
 
 ## Owner (settings only the owner can change)
 
-- [ ] **Let anyone open preview links** (Vercel → Settings → Deployment Protection). They need a Vercel sign-in now.
 - [ ] **Block pushes that expose an email** (GitHub → Settings → Emails).
 
 ## Layout at 200% zoom
@@ -19,4 +18,5 @@ To see these: zoom a phone browser to 200%, or run `node tests/e2e.mjs` (it chec
 
 ## Done
 
+- [x] Let anyone open preview links: Vercel Authentication is off (checked 2026-12-18).
 - [x] Connect Vercel to this repo, so merges go live and pull requests get previews.
